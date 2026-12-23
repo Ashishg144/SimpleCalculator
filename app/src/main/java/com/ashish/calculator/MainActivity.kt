@@ -330,10 +330,25 @@ class MainActivity : Activity() {
     }
 
     private fun updateDisplay() {
-        display.text = currentInput
 
-        display.textSize = if (currentInput.length > 10) 38f else 60f
+    val displayText = when {
+        storedValue != null && pendingOperator != null -> {
+            val firstNumber = formatResult(storedValue!!)
+
+            if (startNewNumber) {
+                "$firstNumber $pendingOperator"
+            } else {
+                "$firstNumber $pendingOperator $currentInput"
+            }
+        }
+
+        else -> currentInput
     }
+
+    display.text = displayText
+
+    display.textSize = if (displayText.length > 12) 38f else 60f
+}
 
     private fun dp(value: Int): Int {
         return (value * resources.displayMetrics.density).toInt()
