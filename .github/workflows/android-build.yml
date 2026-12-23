@@ -31,6 +31,21 @@ jobs:
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
+      - name: Validate Android Manifest
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+
+          file = "app/src/main/AndroidManifest.xml"
+
+          try:
+              ET.parse(file)
+              print("SUCCESS: AndroidManifest.xml is valid XML")
+          except ET.ParseError as error:
+              print("MANIFEST ERROR:", error)
+              raise
+          PY
+
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
 
